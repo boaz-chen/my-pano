@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>פנו דרך — {{ name }} — {{ feed.title }}</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="alternate" type="application/json" href="{{ json_url }}">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <img src="/pano-logo.webp" alt="פנו דרך" style="height:80px;object-fit:contain;display:block;margin:0 auto;">
+  <h1 id="schedule-title">{{ feed.title }}{% if selected %} · {{ name }}{% endif %}</h1>
+</header>
+<main>
+  <nav aria-label="בחירת קבוצה">
+    <a href="/?all" {% if not selected %}aria-current="page"{% endif %}>כל הקבוצות</a>
+    {% for key, label in groups.items() %}
+    <a href="/groups/{{ key }}/" {% if key == selected %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% for d, sessions in days.items() %}
+  <section class="day-card">
+    <h2 class="day-header">
+      <time class="day-badge" datetime="{{ d }}">{{ d.day }}</time>
+      {{ weekdays[(d.weekday() + 1) % 7] }}
+    </h2>
+    <div class="sessions">
+      {% for s in sessions %}
+      <article class="session">
+        <time class="session-time" datetime="{{ s.starts_at }}">{{ s.starts_at[11:16] }}</time>
+        <div class="session-details">
+          <h3 class="session-group">{{ s.original_label }}</h3>
+          {% if s.location %}
+          <p class="session-location">📍 {{ s.location }}</p>
+          {% elif s.instructions %}
+          <p class="session-location">{{ s.instructions }}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% else %}
+  <p>לא פורסמו אימונים לקבוצה זו השבוע.</p>
+  {% endfor %}
+  <p id="finished" hidden>אין אימונים נוספים בלוח שפורסם.</p>
+</main>
+<footer>
+  <div>עודכן לאחרונה: <bdi>{{ updated.strftime('%d.%m.%Y %H:%M') }}</bdi> (שעון ישראל)</div>
+  נתונים מ-<a href="https://panuderech.vercel.app/#schedule">panuderech.vercel.app</a>
+  · <a href="{{ json_url }}">לוח אימונים (JSON)</a>
+</footer>
+</body>
+</html>
