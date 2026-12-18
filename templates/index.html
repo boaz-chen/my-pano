@@ -18,7 +18,7 @@
 <main>
   <nav aria-label="בחירת קבוצה">
     <a href="/?all" {% if not selected %}aria-current="page"{% endif %}>כל הקבוצות</a>
-    {% for key, label in groups.items() %}
+    {% for key, label in groups|dictsort(by="value") %}
     <a href="/groups/{{ key }}/" {% if key == selected %}aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </nav>
