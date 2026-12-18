@@ -1,19 +1,19 @@
 // Only explicit choices change the preference. Shared group links always win.
 const links = [...document.querySelectorAll("nav a")];
-const preference = "panoweek.preview.groupPath";
+const preference = "panoweek.groupPath";
 for (const link of links) {
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     try {
-      if (link.pathname === "/preview/") localStorage.removeItem(preference);
+      if (link.pathname === "/") localStorage.removeItem(preference);
       else localStorage.setItem(preference, link.pathname);
     } catch { /* Navigation also works without storage. */ }
   });
 }
-if (location.pathname === "/preview/" && !new URLSearchParams(location.search).has("all")) {
+if (location.pathname === "/" && !new URLSearchParams(location.search).has("all")) {
   try {
     const saved = localStorage.getItem(preference);
-    if (saved !== "/preview/" && links.some(link => link.pathname === saved)) {
+    if (saved !== "/" && links.some(link => link.pathname === saved)) {
       location.replace(saved);
     }
   } catch { /* Keep the full schedule. */ }

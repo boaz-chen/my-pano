@@ -1,0 +1,72 @@
+import json
+import unittest
+from datetime import date
+from html import escape
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from generate import GROUPS, build, classify, normalize, week_start
+
+
+def snapshot():
+    return {
+        "title": "27.12-2.1",
+        "scraped_at": "2027-01-01T09:00:00+00:00",
+        "days": [
+            {"day": "שבת", "sessions": [
+                {"time": "5:30", "group": "כל הקבוצות", "location": "שיעורי בית"},
+            ]},
+            {"day": "שני", "sessions": [
+                {"time": "20:30", "group": "פנו דרך חיפה : אימון", "location": "<park>"},
+                {"time": "06:00", "group": "חדש", "location": "A & B"},
+            ]},
+        ],
+    }
+
+
+class ScheduleTests(unittest.TestCase):
+    def test_dates_and_sort(self):
+        feed = normalize(snapshot())
+        self.assertEqual(feed["week_start"], "2026-12-27")
+        self.assertEqual(feed["week_end"], "2027-01-02")
+        self.assertEqual([s["starts_at"] for s in feed["sessions"]], [
+            "2026-12-28T06:00:00+02:00", "2026-12-28T20:30:00+02:00",
+            "2027-01-02T05:30:00+02:00",
+        ])
+        self.assertIsNone(feed["sessions"][-1]["location"])
+
+    def test_summer_and_cross_month(self):
+        data = snapshot()
+        data.update(title="לוח 9–15.8", scraped_at="2026-08-10T00:00:00+00:00")
+        self.assertEqual(normalize(data)["sessions"][0]["starts_at"], "2026-08-10T06:00:00+03:00")
+        self.assertEqual(week_start("26.4-2.5", date(2026, 5, 1)), date(2026, 4, 26))
+
+    def test_group_labels(self):
+        self.assertEqual(classify("טבעון/רמת ישי/ מגידו- נפח")[0], "tivon")
+        self.assertEqual(classify("פנו דרך חיפה : אימון"), ("haifa", "חיפה", "אימון"))
+        self.assertIsNone(classify("חדש")[0])
+
+    def test_invalid_snapshot(self):
+        for change in (dict(title="missing"), dict(days=[])):
+            with self.assertRaises(ValueError):
+                normalize({**snapshot(), **change})
+
+    def test_static_pages_match_feeds(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(snapshot(), root)
+            for group in [None, *GROUPS]:
+                prefix = f"groups/{group}" if group else "schedule"
+                page = f"groups/{group}/index.html" if group else "index.html"
+                html = (root / page).read_text()
+                feed = json.loads((root / (prefix + ".json")).read_text())
+                expected = ["all"] if group else [None, "haifa", "all"]
+                if group == "haifa":
+                    expected.insert(0, "haifa")
+                self.assertEqual([s["group_id"] for s in feed["sessions"]], expected)
+                self.assertIn(f'href="/{prefix}.json"', html)
+                self.assertEqual(html.count("<article"), len(expected))
+                for session in feed["sessions"]:
+                    self.assertIn(session["starts_at"], html)
+                    self.assertIn(escape(session["original_label"]), html)
+                    self.assertIn(escape(session["location"] or session["instructions"]), html)

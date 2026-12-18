@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Scrape the weekly training schedule from panuderech.vercel.app to JSON."""
 
-import json
 import re
 import sys
 from playwright.sync_api import sync_playwright
@@ -62,13 +61,12 @@ def scrape():
 
 if __name__ == "__main__":
     from datetime import datetime, timezone
-    import pathlib
+    from generate import build
 
     try:
         data = scrape()
         data["scraped_at"] = datetime.now(timezone.utc).isoformat()
-        out = json.dumps(data, ensure_ascii=False, indent=2)
-        pathlib.Path(pathlib.Path(__file__).parent / "schedule.json").write_text(out, encoding="utf-8")
+        build(data)
         print(f"Wrote schedule.json — {len(data['days'])} days, {sum(len(d['sessions']) for d in data['days'])} sessions")
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
