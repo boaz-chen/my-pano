@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "title": "לוח אימונים שבועי 13-19.12",
+  "timezone": "Asia/Jerusalem",
+  "week_start": "2026-12-13",
+  "week_end": "2026-12-19",
+  "scraped_at": "2026-12-18T08:55:06.421571+00:00",
+  "sessions": [
+    {
+      "starts_at": "2026-12-14T20:30:00+02:00",
+      "group_id": "tivon",
+      "group_name": "טבעון/רמת ישי/מגידו",
+      "workout": "אימון אינטרוולים",
+      "original_label": "טבעון/רמת ישי/מגידו: אימון אינטרוולים",
+      "location": "משטרה",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-16T20:30:00+02:00",
+      "group_id": "tivon",
+      "group_name": "טבעון/רמת ישי/מגידו",
+      "workout": "ריצת נפח של אמצע השבוע",
+      "original_label": "טבעון/רמת ישי/ מגידו: ריצת נפח של אמצע השבוע",
+      "location": "תחנת הרכבת כפר יהושע",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-19T05:30:00+02:00",
+      "group_id": "all",
+      "group_name": "כל הקבוצות",
+      "workout": null,
+      "original_label": "כל הקבוצות",
+      "location": null,
+      "instructions": "שיעורי בית"
+    }
+  ],
+  "for_group": "tivon"
+}

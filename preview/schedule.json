@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "title": "לוח אימונים שבועי 13-19.12",
+  "timezone": "Asia/Jerusalem",
+  "week_start": "2026-12-13",
+  "week_end": "2026-12-19",
+  "sessions": [
+    {
+      "starts_at": "2026-12-14T05:30:00+02:00",
+      "group_id": "amakim",
+      "group_name": "העמקים",
+      "workout": "אימון אינטרוולים",
+      "original_label": "פנו דרך העמקים: אימון אינטרוולים",
+      "location": "תחנת הרכבת כפר יהושע",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-14T20:30:00+02:00",
+      "group_id": "tivon",
+      "group_name": "טבעון/רמת ישי/מגידו",
+      "workout": "אימון אינטרוולים",
+      "original_label": "טבעון/רמת ישי/מגידו: אימון אינטרוולים",
+      "location": "משטרה",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-15T05:45:00+02:00",
+      "group_id": "menashe",
+      "group_name": "רצי מנשה",
+      "workout": null,
+      "original_label": "פנו דרך רצי מנשה",
+      "location": "אזור פרדס חנה",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-15T20:30:00+02:00",
+      "group_id": "haifa",
+      "group_name": "חיפה",
+      "workout": "אימון אינטרוולים",
+      "original_label": "פנו דרך חיפה : אימון אינטרוולים",
+      "location": "ספורטק",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-16T05:30:00+02:00",
+      "group_id": "amakim",
+      "group_name": "העמקים",
+      "workout": "ריצת נפח של אמצע השבוע",
+      "original_label": "פנו דרך העמקים: ריצת נפח של אמצע השבוע",
+      "location": "חניית הקאנטרי",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-16T20:30:00+02:00",
+      "group_id": "tivon",
+      "group_name": "טבעון/רמת ישי/מגידו",
+      "workout": "ריצת נפח של אמצע השבוע",
+      "original_label": "טבעון/רמת ישי/ מגידו: ריצת נפח של אמצע השבוע",
+      "location": "תחנת הרכבת כפר יהושע",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-17T05:45:00+02:00",
+      "group_id": "menashe",
+      "group_name": "רצי מנשה",
+      "workout": "נפח של אמצע השבוע",
+      "original_label": "פנו דרך רצי מנשה- נפח של אמצע השבוע",
+      "location": "אזור פרדס חנה",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-17T06:00:00+02:00",
+      "group_id": "haifa",
+      "group_name": "חיפה",
+      "workout": "ריצת נפח של אמצע השבוע",
+      "original_label": "פנו דרך חיפה-ריצת נפח של אמצע השבוע",
+      "location": "מקסים",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-18T05:30:00+02:00",
+      "group_id": "amakim",
+      "group_name": "העמקים",
+      "workout": "עד שעתיים ובהתאם לתוכניות השונות",
+      "original_label": "פנו דרך העמקים- עד שעתיים ובהתאם לתוכניות השונות",
+      "location": "ג'למי",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-19T05:30:00+02:00",
+      "group_id": "all",
+      "group_name": "כל הקבוצות",
+      "workout": null,
+      "original_label": "כל הקבוצות",
+      "location": null,
+      "instructions": "שיעורי בית"
+    }
+  ],
+  "days": [
+    {
+      "day": "שני",
+      "sessions": [
+        {
+          "time": "05:30",
+          "group": "פנו דרך העמקים: אימון אינטרוולים",
+          "location": "תחנת הרכבת כפר יהושע"
+        },
+        {
+          "time": "20:30",
+          "group": "טבעון/רמת ישי/מגידו: אימון אינטרוולים",
+          "location": "משטרה"
+        }
+      ]
+    },
+    {
+      "day": "שלישי",
+      "sessions": [
+        {
+          "time": "05:45",
+          "group": "פנו דרך רצי מנשה",
+          "location": "אזור פרדס חנה"
+        },
+        {
+          "time": "20:30",
+          "group": "פנו דרך חיפה : אימון אינטרוולים",
+          "location": "ספורטק"
+        }
+      ]
+    },
+    {
+      "day": "רביעי",
+      "sessions": [
+        {
+          "time": "05:30",
+          "group": "פנו דרך העמקים: ריצת נפח של אמצע השבוע",
+          "location": "חניית הקאנטרי"
+        },
+        {
+          "time": "20:30",
+          "group": "טבעון/רמת ישי/ מגידו: ריצת נפח של אמצע השבוע",
+          "location": "תחנת הרכבת כפר יהושע"
+        }
+      ]
+    },
+    {
+      "day": "חמישי",
+      "sessions": [
+        {
+          "time": "05:45",
+          "group": "פנו דרך רצי מנשה- נפח של אמצע השבוע",
+          "location": "אזור פרדס חנה"
+        },
+        {
+          "time": "06:00",
+          "group": "פנו דרך חיפה-ריצת נפח של אמצע השבוע",
+          "location": "מקסים"
+        }
+      ]
+    },
+    {
+      "day": "שישי",
+      "sessions": [
+        {
+          "time": "05:30",
+          "group": "פנו דרך העמקים- עד שעתיים ובהתאם לתוכניות השונות",
+          "location": "ג'למי"
+        }
+      ]
+    },
+    {
+      "day": "שבת",
+      "sessions": [
+        {
+          "time": "05:30",
+          "group": "כל הקבוצות",
+          "location": "שיעורי בית"
+        }
+      ]
+    }
+  ],
+  "scraped_at": "2026-12-18T08:55:06.421571+00:00"
+}
