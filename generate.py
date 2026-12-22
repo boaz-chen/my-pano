@@ -74,7 +74,16 @@ def normalize(data):
                 scraped_at=data["scraped_at"], sessions=sessions)
 
 
-def group_files(files, prefix, feed, name, now):
+def previous_json(path):
+    if not path.is_file():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
+def group_files(files, prefix, feed, name, now, output):
     week = feed["week_start"]
     encoded = json.dumps(feed, ensure_ascii=False, indent=2)
     files[f"{prefix}/schedule.json"] = encoded
@@ -82,8 +91,14 @@ def group_files(files, prefix, feed, name, now):
                      if datetime.fromisoformat(s["starts_at"]) > now), None)
     meta = dict(group=name, timezone=TZ.key, week_start=week, week_end=feed["week_end"],
                 scraped_at=feed["scraped_at"], generated_at=now.isoformat())
-    files[f"{prefix}/next.json"] = json.dumps(
-        dict(meta, next_session=upcoming), ensure_ascii=False, indent=2)
+    next_path = f"{prefix}/next.json"
+    result_data = dict(meta, next_session=upcoming)
+    previous = previous_json(output / next_path)
+    # Record when this result changed, not every hourly check.
+    if previous.get("generated_at") and all(
+            previous.get(k) == v for k, v in result_data.items() if k != "generated_at"):
+        result_data["generated_at"] = previous["generated_at"]
+    files[next_path] = json.dumps(result_data, ensure_ascii=False, indent=2)
 
     def describe(session):
         stamp = datetime.fromisoformat(session["starts_at"])
@@ -97,13 +112,22 @@ def group_files(files, prefix, feed, name, now):
     files[f"{prefix}/schedule.md"] = "\n".join(
         [f"# {heading}", "", updated, "", *(lines or ["לא פורסמו אימונים השבוע."]), ""])
     result = describe(upcoming) if upcoming else "אין אימונים נוספים בלוח שפורסם."
-    files[f"{prefix}/next.txt"] = f"{heading}\n{result}\n{updated}\nחושב ב־{now.isoformat()}\n"
+    weekly = lines or ["לא פורסמו אימונים השבוע."]
+    files[f"{prefix}/next.txt"] = "\n".join([
+        heading, result, updated, f"חושב ב־{result_data['generated_at']}",
+        "", "כל האימונים בלוח השבועי", *weekly, "",
+    ])
 
 
 def build(data, output=ROOT, *, preview=False, now=None):
     now = (now or datetime.now(TZ)).astimezone(TZ).replace(microsecond=0)
     base = "/preview" if preview else ""
     schedule = normalize(data)
+    previous = previous_json(output / "schedule.json")
+    # Keep the scrape time of the published snapshot until its contents change.
+    if (previous.get("scraped_at") and previous.get("days") == data["days"]
+            and all(previous.get(k) == v for k, v in schedule.items() if k != "scraped_at")):
+        schedule["scraped_at"] = previous["scraped_at"]
     template = Environment(
         loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
         undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True,
@@ -117,11 +141,11 @@ def build(data, output=ROOT, *, preview=False, now=None):
         feed = dict(schedule, sessions=selected)
         if key:
             feed["for_group"] = key
-            group_files(files, prefix, feed, name, now)
+            group_files(files, prefix, feed, name, now, output)
         else:
             feed.pop("scraped_at")
             feed["days"] = data["days"]  # Preserve existing consumers.
-            feed["scraped_at"] = data["scraped_at"]
+            feed["scraped_at"] = schedule["scraped_at"]
         files[prefix + ".json"] = json.dumps(feed, ensure_ascii=False, indent=2)
         days = {}
         for session in selected:

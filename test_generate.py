@@ -133,3 +133,27 @@ class ScheduleTests(unittest.TestCase):
             (root / "preview/redirect").symlink_to(root)
             with self.assertRaises(ValueError):
                 render_preview(root)
+
+    def test_hourly_changes_only(self):
+        from datetime import datetime
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = snapshot()
+
+            def publish(time):
+                now = datetime.fromisoformat("2026-12-28T" + time + "+02:00")
+                build(dict(data, scraped_at=now.isoformat()), root, now=now)
+                return {str(p.relative_to(root)): p.read_bytes()
+                        for p in root.rglob("*") if p.is_file()}
+
+            before = publish("18:00")
+            self.assertEqual(before, publish("19:00"))
+            after = publish("21:00")
+            self.assertEqual({p for p in before if before[p] != after[p]},
+                             {"groups/haifa/next.json", "groups/haifa/next.txt"})
+            self.assertIn("<park>", after["groups/haifa/next.txt"].decode())
+            self.assertEqual(after, publish("22:00"))
+            data["days"][1]["sessions"][0]["location"] = "new park"
+            changed = publish("23:00")
+            self.assertIn("new park", changed["groups/haifa/next.txt"].decode())
+            self.assertNotEqual(after["schedule.json"], changed["schedule.json"])
