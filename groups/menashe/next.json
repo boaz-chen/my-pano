@@ -1,0 +1,17 @@
+{
+  "group": "רצי מנשה",
+  "timezone": "Asia/Jerusalem",
+  "week_start": "2026-12-20",
+  "week_end": "2026-12-26",
+  "scraped_at": "2026-12-22T12:11:28.699457+00:00",
+  "generated_at": "2026-12-22T15:21:44+02:00",
+  "next_session": {
+    "starts_at": "2026-12-24T05:45:00+02:00",
+    "group_id": "menashe",
+    "group_name": "רצי מנשה",
+    "workout": "ריצת נפח של אמצע השבוע",
+    "original_label": "פנו דרך רצי מנשה- ריצת נפח של אמצע השבוע",
+    "location": "אזור פרדס חנה",
+    "instructions": null
+  }
+}

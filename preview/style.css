@@ -1,0 +1,159 @@
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --primary: #1e3a5f;
+  --primary-light: #2a4f7f;
+  --accent: #16a34a;
+  --accent-bg: #f0fdf4;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: #1e293b;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  text-align: center;
+  padding: 1.8rem 1rem 1.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem .75rem 6rem;
+}
+
+#schedule-title {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: .4rem;
+  color: rgba(255,255,255,.85);
+}
+
+/* day cards */
+.day-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  margin-bottom: .75rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.day-header {
+  background: var(--primary);
+  color: white;
+  padding: .65rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.day-badge {
+  background: rgba(255,255,255,.18);
+  color: white;
+  font-size: .8rem;
+  font-weight: 700;
+  min-width: 1.55rem;
+  height: 1.55rem;
+  padding: 0 .4rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sessions { padding: .25rem 0; }
+
+.session {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.session:last-child { border-bottom: none; }
+
+.session-time {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: .9rem;
+  padding: .25rem .5rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 52px;
+  text-align: center;
+}
+.session-details { flex: 1; min-width: 0; }
+.session-group {
+  font-weight: 600;
+  font-size: .92rem;
+  line-height: 1.4;
+}
+.session-location {
+  font-size: 1rem;
+  color: #475569;
+  margin-top: .3rem;
+  line-height: 1.4;
+}
+
+/* footer */
+footer {
+  text-align: center;
+  padding: .5rem 1rem;
+  color: var(--muted);
+  font-size: .75rem;
+}
+footer a { color: var(--primary); text-decoration: none; }
+
+@media (max-width: 640px) {
+  main { padding: .75rem .5rem 6rem; }
+  .day-card { border-radius: 14px; }
+  .session { padding: .7rem .85rem; }
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+  margin-bottom: .75rem;
+}
+nav a {
+  color: var(--primary);
+  background: var(--card);
+  border-radius: 1rem;
+  padding: .5rem .7rem;
+  text-decoration: none;
+  font-size: .85rem;
+  box-shadow: var(--shadow);
+}
+nav a[aria-current], nav a:hover { background: var(--primary); color: white; }
+.session.next { background: var(--accent-bg); }
+.next .session-time { background: #15763c; color: white; }
+.next .session-details::before {
+  content: "האימון הבא";
+  display: block;
+  color: #15763c;
+  font-weight: 700;
+  font-size: .8rem;
+}
+#finished { color: var(--muted); text-align: center; }
