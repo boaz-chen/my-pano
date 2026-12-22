@@ -9,12 +9,11 @@ The workflow reads master schedule.json, runs tests, publishes only preview/
 and requests a Pages rebuild. If master advances during publication the push
 fails safely. Retry with a new refresh commit. For local testing run
 `python3 build_preview.py /path/to/disposable-master-checkout` with Jinja2.
-Preview history accumulates only on refresh. Each Sunday-dated archive records
-the most recent version of that week's plan, not attendance.
+Only the latest published week is retained in the generated files.
 
 For rollout, reconcile master schedule.json with the latest scrape, regenerate
 using python generate.py and run python -m unittest before merging. Remove
 temporary preview files and the preview workflow when retiring staging.
 After merge run Scrape Schedule manually, then verify /groups/amakim/next.txt,
-schedule.json and history/ under the same group. The existing hourly job
+schedule.json and next.json under the same group. The existing hourly job
 stages the entire groups directory. Switch clients only after validation.

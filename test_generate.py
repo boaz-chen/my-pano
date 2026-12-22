@@ -95,7 +95,7 @@ class ScheduleTests(unittest.TestCase):
             self.assertIn('href="/groups/hasadot/"', (root / "index.html").read_text())
             self.assertNotIn("קרוס פיט גבת", (root / "groups/amakim.json").read_text())
 
-    def test_upcoming_and_history(self):
+    def test_upcoming_and_week_replacement(self):
         from datetime import datetime
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -107,10 +107,10 @@ class ScheduleTests(unittest.TestCase):
             self.assertEqual(run("2026-12-28T18:30:00+00:00")["instructions"], "שיעורי בית")
             self.assertIsNone(run("2027-01-02T06:00:00+02:00"))
             self.assertIn("אין אימונים", (group / "next.txt").read_text())
-            old = (group / "schedule.json").read_text()
             build(dict(snapshot(), title="3-9.1"), root)
-            self.assertEqual((group / "history/2026-12-27.json").read_text(), old)
-            self.assertTrue((group / "history/2027-01-03.json").exists())
+            current = json.loads((group / "schedule.json").read_text())
+            self.assertEqual(current["week_start"], "2027-01-03")
+            self.assertFalse(list(root.rglob("history")))
 
     def test_preview_scope(self):
         from build_preview import render_preview

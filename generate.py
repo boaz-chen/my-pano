@@ -78,7 +78,6 @@ def group_files(files, prefix, feed, name, now):
     week = feed["week_start"]
     encoded = json.dumps(feed, ensure_ascii=False, indent=2)
     files[f"{prefix}/schedule.json"] = encoded
-    files[f"{prefix}/history/{week}.json"] = encoded
     upcoming = next((s for s in feed["sessions"]
                      if datetime.fromisoformat(s["starts_at"]) > now), None)
     meta = dict(group=name, timezone=TZ.key, week_start=week, week_end=feed["week_end"],
