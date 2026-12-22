@@ -11,6 +11,7 @@ ROOT = Path(__file__).parent
 TZ = ZoneInfo("Asia/Jerusalem")
 DAYS = "ראשון שני שלישי רביעי חמישי שישי שבת".split()
 GROUPS = {
+    "hasadot": "השדות",
     "haifa": "חיפה",
     "amakim": "העמקים",
     "menashe": "רצי מנשה",

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "title": "לוח אימונים שבועי 13-19.12",
+  "title": "לוח אימונים שבועי 20-26.12",
   "timezone": "Asia/Jerusalem",
-  "week_start": "2026-12-13",
-  "week_end": "2026-12-19",
-  "scraped_at": "2026-12-18T08:55:06.421571+00:00",
+  "week_start": "2026-12-20",
+  "week_end": "2026-12-26",
+  "scraped_at": "2026-12-22T04:26:43.662406+00:00",
   "sessions": [
     {
-      "starts_at": "2026-12-15T05:45:00+02:00",
+      "starts_at": "2026-12-22T05:45:00+02:00",
       "group_id": "menashe",
       "group_name": "רצי מנשה",
       "workout": null,
@@ -16,16 +16,16 @@
       "instructions": null
     },
     {
-      "starts_at": "2026-12-17T05:45:00+02:00",
+      "starts_at": "2026-12-24T05:45:00+02:00",
       "group_id": "menashe",
       "group_name": "רצי מנשה",
-      "workout": "נפח של אמצע השבוע",
-      "original_label": "פנו דרך רצי מנשה- נפח של אמצע השבוע",
+      "workout": "ריצת נפח של אמצע השבוע",
+      "original_label": "פנו דרך רצי מנשה- ריצת נפח של אמצע השבוע",
       "location": "אזור פרדס חנה",
       "instructions": null
     },
     {
-      "starts_at": "2026-12-19T05:30:00+02:00",
+      "starts_at": "2026-12-26T06:00:00+02:00",
       "group_id": "all",
       "group_name": "כל הקבוצות",
       "workout": null,

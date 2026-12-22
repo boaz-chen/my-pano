@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "title": "לוח אימונים שבועי 13-19.12",
+  "title": "לוח אימונים שבועי 20-26.12",
   "timezone": "Asia/Jerusalem",
-  "week_start": "2026-12-13",
-  "week_end": "2026-12-19",
-  "scraped_at": "2026-12-18T08:55:06.421571+00:00",
+  "week_start": "2026-12-20",
+  "week_end": "2026-12-26",
+  "scraped_at": "2026-12-22T04:26:43.662406+00:00",
   "sessions": [
     {
-      "starts_at": "2026-12-15T20:30:00+02:00",
+      "starts_at": "2026-12-22T20:30:00+02:00",
       "group_id": "haifa",
       "group_name": "חיפה",
       "workout": "אימון אינטרוולים",
@@ -16,16 +16,16 @@
       "instructions": null
     },
     {
-      "starts_at": "2026-12-17T06:00:00+02:00",
+      "starts_at": "2026-12-24T06:00:00+02:00",
       "group_id": "haifa",
       "group_name": "חיפה",
-      "workout": "ריצת נפח של אמצע השבוע",
-      "original_label": "פנו דרך חיפה-ריצת נפח של אמצע השבוע",
+      "workout": null,
+      "original_label": "פנו דרך חיפה",
       "location": "מקסים",
       "instructions": null
     },
     {
-      "starts_at": "2026-12-19T05:30:00+02:00",
+      "starts_at": "2026-12-26T06:00:00+02:00",
       "group_id": "all",
       "group_name": "כל הקבוצות",
       "workout": null,

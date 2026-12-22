@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "title": "לוח אימונים שבועי 13-19.12",
+  "title": "לוח אימונים שבועי 20-26.12",
   "timezone": "Asia/Jerusalem",
-  "week_start": "2026-12-13",
-  "week_end": "2026-12-19",
-  "scraped_at": "2026-12-18T08:55:06.421571+00:00",
+  "week_start": "2026-12-20",
+  "week_end": "2026-12-26",
+  "scraped_at": "2026-12-22T04:26:43.662406+00:00",
   "sessions": [
     {
-      "starts_at": "2026-12-14T05:30:00+02:00",
+      "starts_at": "2026-12-21T05:30:00+02:00",
       "group_id": "amakim",
       "group_name": "העמקים",
       "workout": "אימון אינטרוולים",
@@ -16,25 +16,25 @@
       "instructions": null
     },
     {
-      "starts_at": "2026-12-16T05:30:00+02:00",
+      "starts_at": "2026-12-23T05:30:00+02:00",
       "group_id": "amakim",
       "group_name": "העמקים",
-      "workout": "ריצת נפח של אמצע השבוע",
-      "original_label": "פנו דרך העמקים: ריצת נפח של אמצע השבוע",
-      "location": "חניית הקאנטרי",
+      "workout": "אימון נפח של אמצע השבוע",
+      "original_label": "פנו דרך העמקים: אימון נפח של אמצע השבוע",
+      "location": "בכניסה לאלוני אבא",
       "instructions": null
     },
     {
-      "starts_at": "2026-12-18T05:30:00+02:00",
+      "starts_at": "2026-12-25T05:30:00+02:00",
       "group_id": "amakim",
       "group_name": "העמקים",
-      "workout": "עד שעתיים ובהתאם לתוכניות השונות",
-      "original_label": "פנו דרך העמקים- עד שעתיים ובהתאם לתוכניות השונות",
-      "location": "ג'למי",
+      "workout": "עד שעתיים ובהתאם לתוכניות השונות.",
+      "original_label": "פנו דרך העמקים- עד שעתיים ובהתאם לתוכניות השונות.",
+      "location": "קפה 79",
       "instructions": null
     },
     {
-      "starts_at": "2026-12-19T05:30:00+02:00",
+      "starts_at": "2026-12-26T06:00:00+02:00",
       "group_id": "all",
       "group_name": "כל הקבוצות",
       "workout": null,

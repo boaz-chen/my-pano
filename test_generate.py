@@ -70,3 +70,27 @@ class ScheduleTests(unittest.TestCase):
                     self.assertIn(session["starts_at"], html)
                     self.assertIn(escape(session["original_label"]), html)
                     self.assertIn(escape(session["location"] or session["instructions"]), html)
+
+    def test_hasadot_feed_and_group_isolation(self):
+        data = snapshot()
+        data["days"].extend([
+            {"day": "ראשון", "sessions": [
+                {"time": "05:30", "group": "פנו דרך השדות: אימון אינטרוולים",
+                 "location": "קרוס פיט גבת"}]},
+            {"day": "רביעי", "sessions": [
+                {"time": "20:00", "group": "פנו דרך השדות: ריצת נפח של אמצע השבוע.",
+                 "location": "קרוס פיט גבת"}]},
+        ])
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(data, root)
+            feed = json.loads((root / "groups/hasadot.json").read_text())
+            self.assertEqual([s["group_id"] for s in feed["sessions"]],
+                             ["hasadot", "hasadot", "all"])
+            self.assertEqual([(s["starts_at"], s["location"]) for s in feed["sessions"][:2]], [
+                ("2026-12-27T05:30:00+02:00", "קרוס פיט גבת"),
+                ("2026-12-30T20:00:00+02:00", "קרוס פיט גבת"),
+            ])
+            self.assertEqual((root / "groups/hasadot/index.html").read_text().count("קרוס פיט גבת"), 2)
+            self.assertIn('href="/groups/hasadot/"', (root / "index.html").read_text())
+            self.assertNotIn("קרוס פיט גבת", (root / "groups/amakim.json").read_text())
