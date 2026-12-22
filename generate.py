@@ -74,7 +74,36 @@ def normalize(data):
                 scraped_at=data["scraped_at"], sessions=sessions)
 
 
-def build(data, output=ROOT):
+def group_files(files, prefix, feed, name, now):
+    week = feed["week_start"]
+    encoded = json.dumps(feed, ensure_ascii=False, indent=2)
+    files[f"{prefix}/schedule.json"] = encoded
+    files[f"{prefix}/history/{week}.json"] = encoded
+    upcoming = next((s for s in feed["sessions"]
+                     if datetime.fromisoformat(s["starts_at"]) > now), None)
+    meta = dict(group=name, timezone=TZ.key, week_start=week, week_end=feed["week_end"],
+                scraped_at=feed["scraped_at"], generated_at=now.isoformat())
+    files[f"{prefix}/next.json"] = json.dumps(
+        dict(meta, next_session=upcoming), ensure_ascii=False, indent=2)
+
+    def describe(session):
+        stamp = datetime.fromisoformat(session["starts_at"])
+        return " — ".join(x for x in (
+            f"יום {DAYS[(stamp.weekday()+1)%7]} {stamp:%Y-%m-%d %H:%M}",
+            session["original_label"], session["location"], session["instructions"]) if x)
+
+    heading = f"{name} | {week} – {feed['week_end']} | שעון ישראל"
+    updated = f"מועד איסוף הנתונים: {feed['scraped_at']}"
+    lines = ["- " + describe(s) for s in feed["sessions"]]
+    files[f"{prefix}/schedule.md"] = "\n".join(
+        [f"# {heading}", "", updated, "", *(lines or ["לא פורסמו אימונים השבוע."]), ""])
+    result = describe(upcoming) if upcoming else "אין אימונים נוספים בלוח שפורסם."
+    files[f"{prefix}/next.txt"] = f"{heading}\n{result}\n{updated}\nחושב ב־{now.isoformat()}\n"
+
+
+def build(data, output=ROOT, *, preview=False, now=None):
+    now = (now or datetime.now(TZ)).astimezone(TZ).replace(microsecond=0)
+    base = "/preview" if preview else ""
     schedule = normalize(data)
     template = Environment(
         loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
@@ -89,6 +118,7 @@ def build(data, output=ROOT):
         feed = dict(schedule, sessions=selected)
         if key:
             feed["for_group"] = key
+            group_files(files, prefix, feed, name, now)
         else:
             feed.pop("scraped_at")
             feed["days"] = data["days"]  # Preserve existing consumers.
@@ -100,7 +130,7 @@ def build(data, output=ROOT):
             days.setdefault(d, []).append(session)
         files[page] = template.render(
             feed=feed, days=days, weekdays=DAYS, groups=GROUPS, selected=key,
-            name=name, json_url=f"/{prefix}.json",
+            name=name, base=base, json_url=f"{base}/{prefix}.json",
             updated=datetime.fromisoformat(feed["scraped_at"]).astimezone(TZ),
         )
     for path, content in files.items():

@@ -1,0 +1,38 @@
+name: Publish isolated preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/static-group-schedules]
+permissions:
+  contents: write
+  pages: write
+concurrency: pano-preview
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/feature/static-group-schedules' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[preview]'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          path: published
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install jinja2
+      - run: python -m unittest
+        working-directory: source
+      - name: Publish only preview files
+        working-directory: source
+        run: |
+          git -C ../published config user.name 'github-actions[bot]'
+          git -C ../published config user.email 'github-actions[bot]@users.noreply.github.com'
+          bash publish_preview.sh ../published
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

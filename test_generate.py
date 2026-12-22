@@ -94,3 +94,42 @@ class ScheduleTests(unittest.TestCase):
             self.assertEqual((root / "groups/hasadot/index.html").read_text().count("קרוס פיט גבת"), 2)
             self.assertIn('href="/groups/hasadot/"', (root / "index.html").read_text())
             self.assertNotIn("קרוס פיט גבת", (root / "groups/amakim.json").read_text())
+
+    def test_upcoming_and_history(self):
+        from datetime import datetime
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            group = root / "groups/haifa"
+            def run(instant):
+                build(snapshot(), root, now=datetime.fromisoformat(instant))
+                return json.loads((group / "next.json").read_text())["next_session"]
+            self.assertEqual(run("2026-12-28T18:29:00+00:00")["location"], "<park>")
+            self.assertEqual(run("2026-12-28T18:30:00+00:00")["instructions"], "שיעורי בית")
+            self.assertIsNone(run("2027-01-02T06:00:00+02:00"))
+            self.assertIn("אין אימונים", (group / "next.txt").read_text())
+            old = (group / "schedule.json").read_text()
+            build(dict(snapshot(), title="3-9.1"), root)
+            self.assertEqual((group / "history/2026-12-27.json").read_text(), old)
+            self.assertTrue((group / "history/2027-01-03.json").exists())
+
+    def test_preview_scope(self):
+        from build_preview import render_preview
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = json.dumps(snapshot())
+            (root / "schedule.json").write_text(source)
+            render_preview(root)
+            self.assertEqual((root / "schedule.json").read_text(), source)
+            self.assertEqual({p.name for p in root.iterdir()}, {"preview", "schedule.json"})
+            for key in GROUPS:
+                group = root / "preview/groups" / key
+                html = (group / "index.html").read_text()
+                self.assertIn('href="/preview/?all"', html)
+                self.assertIn('src="/preview/app.js"', html)
+                self.assertIn('noindex', html)
+                self.assertEqual((group / "schedule.json").read_bytes(),
+                                 group.with_suffix(".json").read_bytes())
+                self.assertIn("שיעורי בית", (group / "schedule.md").read_text())
+            (root / "preview/redirect").symlink_to(root)
+            with self.assertRaises(ValueError):
+                render_preview(root)
