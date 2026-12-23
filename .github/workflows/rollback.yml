@@ -1,0 +1,27 @@
+name: Rollback production
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: publish-pano-production
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore original website and scraper with current data
+        run: |
+          bash scripts/rollback.sh
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore pre-static website and scraper'
+          git push origin HEAD:master
+      - name: Rebuild GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
