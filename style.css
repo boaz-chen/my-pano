@@ -157,3 +157,53 @@ nav a[aria-current], nav a:hover { background: var(--primary); color: white; }
   font-size: .8rem;
 }
 #finished { color: var(--muted); text-align: center; }
+
+/* Silver edge follows the logo's transparent silhouette. */
+.silver {
+  --art: url("/pano-logo.webp");
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  position: relative;
+  isolation: isolate;
+}
+.silver img { display: block; }
+.silver span { display: none; }
+
+@supports (mask: url("") center/contain no-repeat) or (-webkit-mask: url("") center/contain no-repeat) {
+  @media (prefers-reduced-motion: no-preference) {
+    .silver span {
+      display: block;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask: var(--art) center/contain no-repeat;
+      mask: var(--art) center/contain no-repeat;
+      pointer-events: none;
+    }
+    .silver span::before, .silver span::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .silver span::before {
+      background: conic-gradient(transparent 0deg 278deg, #82cdff55 315deg, #e2faff 341deg, transparent 360deg);
+      inset: -20px;
+      animation: silver-orbit 5s ease-in-out infinite;
+    }
+    .silver span::after {
+      background: var(--art) center/contain no-repeat;
+      transform: scale(.963);
+      animation: silver-cover 5s linear infinite;
+    }
+  }
+}
+@keyframes silver-cover {
+  0%, 58%, 100% { opacity: 0; }
+  4%, 54% { opacity: 1; }
+}
+@keyframes silver-orbit {
+  0% { opacity: 0; transform: rotate(-100deg); }
+  15%, 40% { opacity: .8; }
+  58%, 100% { opacity: 0; transform: rotate(260deg); }
+}
