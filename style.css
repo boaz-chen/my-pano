@@ -185,16 +185,17 @@ nav a[aria-current], nav a:hover { background: var(--primary); color: white; }
       content: "";
       position: absolute;
       inset: 0;
+      opacity: 0;
     }
     .silver span::before {
       background: conic-gradient(transparent 0deg 278deg, #82cdff55 315deg, #e2faff 341deg, transparent 360deg);
       inset: -20px;
-      animation: silver-orbit 5s ease-in-out infinite;
+      animation: silver-orbit 5s ease-in-out 2;
     }
     .silver span::after {
       background: var(--art) center/contain no-repeat;
       transform: scale(.963);
-      animation: silver-cover 5s linear infinite;
+      animation: silver-cover 5s linear 2;
     }
   }
 }
@@ -204,6 +205,6 @@ nav a[aria-current], nav a:hover { background: var(--primary); color: white; }
 }
 @keyframes silver-orbit {
   0% { opacity: 0; transform: rotate(-100deg); }
-  15%, 40% { opacity: .8; }
+  15%, 40% { opacity: .95; }
   58%, 100% { opacity: 0; transform: rotate(260deg); }
 }
