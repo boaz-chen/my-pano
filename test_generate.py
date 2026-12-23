@@ -95,65 +95,23 @@ class ScheduleTests(unittest.TestCase):
             self.assertIn('href="/groups/hasadot/"', (root / "index.html").read_text())
             self.assertNotIn("קרוס פיט גבת", (root / "groups/amakim.json").read_text())
 
-    def test_upcoming_and_week_replacement(self):
-        from datetime import datetime
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            group = root / "groups/haifa"
-            def run(instant):
-                build(snapshot(), root, now=datetime.fromisoformat(instant))
-                return json.loads((group / "next.json").read_text())["next_session"]
-            self.assertEqual(run("2026-12-28T18:29:00+00:00")["location"], "<park>")
-            self.assertEqual(run("2026-12-28T18:30:00+00:00")["instructions"], "שיעורי בית")
-            self.assertIsNone(run("2027-01-02T06:00:00+02:00"))
-            self.assertIn("אין אימונים", (group / "next.txt").read_text())
-            build(dict(snapshot(), title="3-9.1"), root)
-            current = json.loads((group / "schedule.json").read_text())
-            self.assertEqual(current["week_start"], "2027-01-03")
-            self.assertFalse(list(root.rglob("history")))
-
-    def test_preview_scope(self):
-        from build_preview import render_preview
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            source = json.dumps(snapshot())
-            (root / "schedule.json").write_text(source)
-            render_preview(root)
-            self.assertEqual((root / "schedule.json").read_text(), source)
-            self.assertEqual({p.name for p in root.iterdir()}, {"preview", "schedule.json"})
-            for key in GROUPS:
-                group = root / "preview/groups" / key
-                html = (group / "index.html").read_text()
-                self.assertIn('href="/preview/?all"', html)
-                self.assertIn('src="/preview/app.js"', html)
-                self.assertIn('noindex', html)
-                self.assertEqual((group / "schedule.json").read_bytes(),
-                                 group.with_suffix(".json").read_bytes())
-                self.assertIn("שיעורי בית", (group / "schedule.md").read_text())
-            (root / "preview/redirect").symlink_to(root)
-            with self.assertRaises(ValueError):
-                render_preview(root)
-
-    def test_hourly_changes_only(self):
-        from datetime import datetime
+    def test_hourly_changes_and_rollover(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
             data = snapshot()
 
-            def publish(time):
-                now = datetime.fromisoformat("2026-12-28T" + time + "+02:00")
-                build(dict(data, scraped_at=now.isoformat()), root, now=now)
+            def publish(data):
+                build(data, root)
                 return {str(p.relative_to(root)): p.read_bytes()
                         for p in root.rglob("*") if p.is_file()}
 
-            before = publish("18:00")
-            self.assertEqual(before, publish("19:00"))
-            after = publish("21:00")
-            self.assertEqual({p for p in before if before[p] != after[p]},
-                             {"groups/haifa/next.json", "groups/haifa/next.txt"})
-            self.assertIn("<park>", after["groups/haifa/next.txt"].decode())
-            self.assertEqual(after, publish("22:00"))
+            before = publish(data)
+            self.assertEqual(before, publish(dict(data, scraped_at="2027-01-01T10:00:00Z")))
             data["days"][1]["sessions"][0]["location"] = "new park"
-            changed = publish("23:00")
-            self.assertIn("new park", changed["groups/haifa/next.txt"].decode())
-            self.assertNotEqual(after["schedule.json"], changed["schedule.json"])
+            changed = publish(data)
+            self.assertIn(b"new park", changed["groups/haifa.json"])
+            self.assertNotEqual(before["schedule.json"], changed["schedule.json"])
+            new = publish(dict(data, title="3-9.1"))
+            self.assertEqual(json.loads(new["groups/haifa.json"])["week_start"], "2027-01-03")
+            self.assertEqual(set(before), set(new))
+            self.assertEqual(len(new), 2 + 2 * len(GROUPS))

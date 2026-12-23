@@ -1,0 +1,26 @@
+name: Verify release candidate
+on:
+  push:
+    branches: [feature/static-group-schedules]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright jinja2 && playwright install chromium --with-deps
+      - run: python -m unittest && python scrape.py
+      - run: |
+          python -m http.server 8090 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          python test_browser.py http://127.0.0.1:8090/
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add schedule.json groups index.html
+          git diff --cached --quiet || git commit -m "Refresh release schedule from Pano"
+          git push

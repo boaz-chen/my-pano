@@ -1,7 +1,7 @@
 // Only explicit choices change the preference. Shared group links always win.
 const links = [...document.querySelectorAll("nav a")];
 const home = new URL(".", document.currentScript.src).pathname;
-const preference = home === "/" ? "panoweek.groupPath" : "panoweek.preview.groupPath";
+const preference = "panoweek.groupPath";
 for (const link of links) {
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
