@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "title": "לוח אימונים שבועי 20-26.12",
+  "timezone": "Asia/Jerusalem",
+  "week_start": "2026-12-20",
+  "week_end": "2026-12-26",
+  "scraped_at": "2026-12-23T11:53:21.944880+00:00",
+  "sessions": [
+    {
+      "starts_at": "2026-12-22T20:30:00+02:00",
+      "group_id": "haifa",
+      "group_name": "חיפה",
+      "workout": "אימון אינטרוולים",
+      "original_label": "פנו דרך חיפה : אימון אינטרוולים",
+      "location": "ספורטק",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-24T06:00:00+02:00",
+      "group_id": "haifa",
+      "group_name": "חיפה",
+      "workout": null,
+      "original_label": "פנו דרך חיפה",
+      "location": "מקסים",
+      "instructions": null
+    },
+    {
+      "starts_at": "2026-12-26T06:00:00+02:00",
+      "group_id": "all",
+      "group_name": "כל הקבוצות",
+      "workout": null,
+      "original_label": "כל הקבוצות",
+      "location": null,
+      "instructions": "שיעורי בית"
+    }
+  ],
+  "for_group": "haifa"
+}

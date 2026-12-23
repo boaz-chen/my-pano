@@ -7,9 +7,13 @@ on:
 
 permissions:
   contents: write
+  pages: write
+
+concurrency: publish-pano-production
 
 jobs:
   scrape:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,11 +24,16 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install playwright
+          pip install playwright jinja2
           playwright install chromium --with-deps
 
       - name: Run tests
-        run: node --input-type=module < test.js
+        run: |
+          if test -f generate.py; then
+            python -m unittest
+          else
+            node --input-type=module < test.js
+          fi
 
       - name: Scrape schedule
         run: python scrape.py
@@ -34,5 +43,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add schedule.json
-          git diff --cached --quiet || git commit -m "Update schedule.json [bot]"
-          git push
+          if test -f generate.py; then git add index.html groups; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update schedules [bot]"
+            git push origin HEAD:master
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+        id: publish
+
+      - name: Request Pages build
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
