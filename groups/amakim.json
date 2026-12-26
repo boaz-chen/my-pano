@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "title": "לוח אימונים שבועי 20-26.12",
+  "title": "לוח אימונים שבועי 27.12-2.1",
   "timezone": "Asia/Jerusalem",
-  "week_start": "2026-12-20",
-  "week_end": "2026-12-26",
-  "scraped_at": "2026-12-23T11:53:21.944880+00:00",
+  "week_start": "2026-12-27",
+  "week_end": "2027-01-02",
+  "scraped_at": "2026-12-26T19:09:17.335711+00:00",
   "sessions": [
     {
-      "starts_at": "2026-12-21T05:30:00+02:00",
+      "starts_at": "2026-12-28T05:30:00+02:00",
       "group_id": "amakim",
       "group_name": "העמקים",
-      "workout": "אימון אינטרוולים",
-      "original_label": "פנו דרך העמקים: אימון אינטרוולים",
-      "location": "תחנת הרכבת כפר יהושע",
+      "workout": "אימון עליות",
+      "original_label": "פנו דרך העמקים: אימון עליות",
+      "location": "פארק הקטר (קצה רחוב ברק בן אבינועם)",
       "instructions": null
     },
     {
-      "starts_at": "2026-12-23T05:30:00+02:00",
+      "starts_at": "2026-12-30T05:30:00+02:00",
       "group_id": "amakim",
       "group_name": "העמקים",
       "workout": "אימון נפח של אמצע השבוע",
       "original_label": "פנו דרך העמקים: אימון נפח של אמצע השבוע",
-      "location": "בכניסה לאלוני אבא",
+      "location": "חניית חטיבת הביניים",
       "instructions": null
     },
     {
-      "starts_at": "2026-12-25T05:30:00+02:00",
+      "starts_at": "2027-01-01T05:30:00+02:00",
       "group_id": "amakim",
       "group_name": "העמקים",
       "workout": "עד שעתיים ובהתאם לתוכניות השונות.",
       "original_label": "פנו דרך העמקים- עד שעתיים ובהתאם לתוכניות השונות.",
-      "location": "קפה 79",
+      "location": "יענקלה",
       "instructions": null
     },
     {
-      "starts_at": "2026-12-26T06:00:00+02:00",
+      "starts_at": "2027-01-02T06:00:00+02:00",
       "group_id": "all",
       "group_name": "כל הקבוצות",
       "workout": null,
