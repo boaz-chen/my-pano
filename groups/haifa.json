@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "title": "לוח אימונים שבועי 27.12-2.1",
+  "title": "לוח אימונים שבועי 3-9.1 (יתכנו שינויים בלו\"ז בהתאם למצב ולהנחיות)",
   "timezone": "Asia/Jerusalem",
-  "week_start": "2026-12-27",
-  "week_end": "2027-01-02",
-  "scraped_at": "2026-12-30T12:21:14.135205+00:00",
+  "week_start": "2027-01-03",
+  "week_end": "2027-01-09",
+  "scraped_at": "2027-01-02T19:43:33.654244+00:00",
   "sessions": [
     {
-      "starts_at": "2026-12-29T20:30:00+02:00",
+      "starts_at": "2027-01-05T20:30:00+02:00",
       "group_id": "haifa",
       "group_name": "חיפה",
       "workout": "אימון אינטרוולים",
@@ -16,7 +16,7 @@
       "instructions": null
     },
     {
-      "starts_at": "2026-12-31T06:00:00+02:00",
+      "starts_at": "2027-01-07T06:00:00+02:00",
       "group_id": "haifa",
       "group_name": "חיפה",
       "workout": null,
@@ -25,7 +25,7 @@
       "instructions": null
     },
     {
-      "starts_at": "2027-01-02T06:00:00+02:00",
+      "starts_at": "2027-01-09T06:00:00+02:00",
       "group_id": "all",
       "group_name": "כל הקבוצות",
       "workout": null,
